@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Granfondo Costa degli Etruschi EPIC | Bibbona (LI) — MTB Marathon & Classic</title>
+  <meta name="description" content="Sito ufficiale della Granfondo Costa degli Etruschi EPIC a Bibbona, Toscana. Single track nella Macchia della Magona, percorsi Marathon, Classic ed E-Bike." />
+
+  <!-- Google Fonts: Barlow Condensed (Display) + Plus Jakarta Sans (Body/Tech) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          maxWidth: {
+            'container': '1280px',
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              amber: 'var(--color-primary)',
+              amberDark: 'var(--color-primary-hover)',
+              epic: 'var(--color-secondary)',
+              epicDark: 'var(--color-secondary-hover)',
+              carbon: 'var(--color-carbon)',
+              surface: 'var(--color-surface-dark)',
+              graphite: 'var(--color-graphite)',
+              light: 'var(--color-bg-light)',
+              tricolorGreen: 'var(--color-tricolor-green)',
+              tricolorRed: 'var(--color-tricolor-red)',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       PALETTE ESTRATTA DAL LOGO UFFICIALE (Costa degli Etruschi EPIC)
+       ========================================================================== */
+    :root {
+      --color-primary: #F39819;         /* Arancione Ambra corona dentata */
+      --color-primary-hover: #D6810C;   /* Ambra scuro per stati hover */
+      --color-secondary: #E61E14;       /* Rosso acceso scritta "EPIC" */
+      --color-secondary-hover: #C2150C; /* Rosso intenso per hover CTA */
+      --color-carbon: #111111;          /* Nero silhouette biker & lettering */
+      --color-surface-dark: #1B1B1D;    /* Antracite scuro sezioni tecniche */
+      --color-graphite: #5E5E5E;        /* Grigio ombra del marchio */
+      --color-bg-light: #F7F6F3;        /* Sfondo chiaro caldo ad alto contrasto */
+      --color-border-light: #E2E0D8;    /* Bordo card su sfondo chiaro */
+      --color-tricolor-green: #009246;  /* Verde badge bandiera italiana */
+      --color-tricolor-red: #CE2B37;    /* Rosso badge bandiera italiana */
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--color-carbon);
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.015em;
+    }
+
+    /* Pattern ingranaggio / topografico in filigrana discreta */
+    .bg-topo-pattern {
+      background-image: radial-gradient(rgba(243, 152, 25, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(17, 17, 17, 0.05) 1px, #F7F6F3 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    .bg-dark-grid {
+      background-color: var(--color-carbon);
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Filetto tricolore ispirato ai badge circolari del logo */
+    .tricolor-bar {
+      background: linear-gradient(90deg, var(--color-tricolor-green) 0%, var(--color-tricolor-green) 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, var(--color-tricolor-red) 66.66%, var(--color-tricolor-red) 100%);
+    }
+
+    /* Taglio diagonale sportivo per card e pulsanti */
+    .clip-slant {
+      clip-path: polygon(0 0, 100% 0, 96% 100%, 0% 100%);
+    }
+
+    /* Animazione fluida tab */
+    .tab-panel {
+      animation: fadeSlide 0.3s ease-out forwards;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-amber selection:text-brand-carbon">
+
+  <!-- ========================================================================
+       1. TOP BAR & NAVBAR STICKY
+       ======================================================================== -->
+  <div class="bg-brand-carbon text-white text-xs border-b border-white/10">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-4 sm:gap-6">
+        <span class="inline-flex items-center gap-1.5 font-medium text-gray-200">
+          <svg class="w-3.5 h-3.5 text-brand-amber" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+          Bibbona (LI) — Costa degli Etruschi, Toscana
+        </span>
+        <span class="hidden md:inline-flex items-center gap-1.5 text-brand-amber font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-epic animate-pulse"></span>
+          Edizione 2027 • Data Gara: [DA CONFERMARE — Maggio 2027]
+        </span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a href="#regolamento" class="hidden sm:inline text-gray-300 hover:text-brand-amber transition-colors">Regolamento</a>
+        <a href="#contatti" class="hidden sm:inline text-gray-300 hover:text-brand-amber transition-colors">Contatti</a>
+        <div class="h-3.5 w-px bg-white/20 hidden sm:block"></div>
+        <!-- Selettore Lingua IT / EN -->
+        <div class="flex items-center gap-1 font-semibold" role="group" aria-label="Seleziona lingua">
+          <button type="button" id="lang-it" onclick="setLanguage('it')" class="px-1.5 py-0.5 rounded bg-brand-amber text-brand-carbon transition">IT</button>
+          <button type="button" id="lang-en" onclick="setLanguage('en')" class="px-1.5 py-0.5 rounded text-gray-300 hover:text-white transition">EN</button>
+        </div>
+      </div>
+    </div>
+    <div class="h-[2px] w-full tricolor-bar"></div>
+  </div>
+
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo Ufficiale (Proporzioni intatte, sfondo bianco ad alto contrasto) -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+        <div class="h-16 w-16 sm:h-[68px] sm:w-[68px] rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
+          <img
+            src="GEM_PHOTO_76940A14-13D8-4642-A5A9-E3F8EAB1F3AC_L0_001_recent_photo_2008D734-50F8-4C4F-B382-57EF59196709.jpg"
+            alt="Logo ufficiale Granfondo Costa degli Etruschi EPIC"
+            class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+        </div>
+        <div class="hidden xl:block leading-tight">
+          <span class="block font-display font-extrabold text-xl uppercase tracking-tight text-brand-carbon">
+            Costa degli Etruschi <span class="text-brand-epic">EPIC</span>
+          </span>
+          <span class="block text-xs font-semibold uppercase tracking-widest text-brand-graphite">
+            Bibbona MTB Marathon
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigazione Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-bold uppercase tracking-wider text-brand-carbon" aria-label="Navigazione principale">
+        <a href="#evento" data-i18n="nav_event" class="hover:text-brand-epic transition-colors py-2">L'Evento</a>
+        <a href="#percorsi" data-i18n="nav_routes" class="hover:text-brand-epic transition-colors py-2">Percorsi</a>
+        <a href="#programma" data-i18n="nav_program" class="hover:text-brand-epic transition-colors py-2">Programma</a>
+        <a href="#iscrizioni" data-i18n="nav_reg" class="hover:text-brand-epic transition-colors py-2">Iscrizioni</a>
+        <a href="#territorio" data-i18n="nav_territory" class="hover:text-brand-epic transition-colors py-2">Territorio</a>
+        <a href="#sponsor" data-i18n="nav_info" class="hover:text-brand-epic transition-colors py-2">Info & Partner</a>
+      </nav>
+
+      <!-- CTA Principale + Hamburger Mobile -->
+      <div class="flex items-center gap-3">
+        <a href="#iscrizioni" data-i18n="cta_register" class="inline-flex items-center gap-2 bg-brand-epic hover:bg-brand-epicDark text-white font-display font-extrabold text-lg uppercase tracking-wider px-5 py-2.5 rounded-md shadow-md shadow-brand-epic/25 transition-all hover:-translate-y-0.5">
+          <span>Iscriviti Ora</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Apri menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-md border border-gray-300 text-brand-carbon hover:bg-gray-100">
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-200 px-4 pt-3 pb-6 shadow-xl">
+      <nav class="flex flex-col space-y-2 font-display font-bold text-xl uppercase tracking-wide text-brand-carbon">
+        <a href="#evento" class="mobile-link px-3 py-2 rounded hover:bg-brand-light hover:text-brand-epic">L'Evento</a>
+        <a href="#percorsi" class="mobile-link px-3 py-2 rounded hover:bg-brand-light hover:text-brand-epic">Percorsi</a>
+        <a href="#programma" class="mobile-link px-3 py-2 rounded hover:bg-brand-light hover:text-brand-epic">Programma & Logistica</a>
+        <a href="#iscrizioni" class="mobile-link px-3 py-2 rounded hover:bg-brand-light hover:text-brand-epic">Quote & Iscrizioni</a>
+        <a href="#territorio" class="mobile-link px-3 py-2 rounded hover:bg-brand-light hover:text-brand-epic">Territorio & Ospitalità</a>
+        <a href="#sponsor" class="mobile-link px-3 py-2 rounded hover:bg-brand-light hover:text-brand-epic">Partner & Contatti</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. HERO SECTION FULL-BLEED + COUNTDOWN
+       ======================================================================== -->
+  <section class="relative bg-brand-carbon text-white overflow-hidden">
+    <!-- Immagine d'azione MTB nei boschi mediterranei con overlay graduato ad alto contrasto -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=2000&q=85"
+        alt="Biker impegnato su un single track tecnico nel bosco mediterraneo"
+        class="w-full h-full object-cover object-center opacity-55 scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-carbon via-brand-carbon/85 to-brand-carbon/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-carbon via-transparent to-brand-carbon/60"></div>
+    </div>
+
+    <!-- Elemento decorativo corona dentata in filigrana -->
+    <svg class="hidden lg:block absolute -right-24 -bottom-24 w-[520px] h-[520px] text-brand-amber/10 pointer-events-none z-0" viewBox="0 0 200 200" fill="currentColor">
+      <path d="M100 28a72 72 0 100 144 72 72 0 000-144zm0 26a46 46 0 110 92 46 46 0 010-92zm-6-44h12l4 16 14 4 11-12 10 6-4 16 11 10 15-6 6 10-11 12 4 14 16 4v12l-16 4-4 14 11 12-6 10-15-6-11 10 4 16-10 6-11-12-14 4-4 16H94l-4-16-14-4-11 12-10-6 4-16-11-10-15 6-6-10 11-12-4-14-16-4V94l16-4 4-14-11-12 6-10 15 6 11-10-4-16 10-6 11 12 14-4 4-16z"/>
+    </svg>
+
+    <div class="relative z-10 max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-8">
+          <!-- Badge Superiore -->
+          <div class="inline-flex flex-wrap items-center gap-2.5 bg-white/10 backdrop-blur-md border border-brand-amber/40 rounded-full px-4 py-1.5 mb-6">
+            <span class="flex h-2 w-5 rounded-sm overflow-hidden shrink-0">
+              <span class="w-1/3 bg-brand-tricolorGreen"></span>
+              <span class="w-1/3 bg-white"></span>
+              <span class="w-1/3 bg-brand-tricolorRed"></span>
+            </span>
+            <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-brand-amber">
+              Granfondo Costa degli Etruschi EPIC • Bibbona (LI)
+            </span>
+          </div>
+
+          <!-- Titolo Principale -->
+          <h1 data-i18n="hero_title" class="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.95] tracking-tight mb-5">
+            Domina i sentieri della <span class="text-brand-amber">Macchia della Magona</span> fino al mare.
+          </h1>
+
+          <!-- Sottotitolo -->
+          <p data-i18n="hero_sub" class="text-base sm:text-lg text-gray-200 max-w-2xl leading-relaxed mb-8">
+            Dalla storica piazza di Bibbona al cuore selvaggio dei boschi tirrenici: una sfida autentica tra single track tecnici, salite selettive e panorami sulla Costa degli Etruschi.
+          </p>
+
+          <!-- Doppia CTA -->
+          <div class="flex flex-wrap items-center gap-4 mb-10">
+            <a href="#iscrizioni" class="inline-flex items-center justify-center gap-2.5 bg-brand-epic hover:bg-brand-epicDark text-white font-display font-extrabold text-xl uppercase tracking-wider px-8 py-4 rounded-md shadow-lg shadow-brand-epic/30 transition-all hover:-translate-y-0.5">
+              <span data-i18n="cta_register">Iscriviti Ora</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </a>
+            <a href="#percorsi" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-brand-amber hover:text-brand-carbon text-white border border-white/30 hover:border-brand-amber font-display font-bold text-xl uppercase tracking-wider px-7 py-4 rounded-md backdrop-blur-sm transition-all">
+              <span data-i18n="cta_routes">Scopri i Percorsi</span>
+            </a>
+          </div>
+
+          <!-- Metriche Rapide -->
+          <div class="grid grid-cols-3 gap-4 max-w-lg pt-6 border-t border-white/15">
+            <div>
+              <span class="block font-display font-extrabold text-3xl sm:text-4xl text-brand-amber">3</span>
+              <span class="text-xs uppercase tracking-wider text-gray-300 font-semibold">Tracciati Ufficiali</span>
+            </div>
+            <div>
+              <span class="block font-display font-extrabold text-3xl sm:text-4xl text-white">90%</span>
+              <span class="text-xs uppercase tracking-wider text-gray-300 font-semibold">Fuoristrada & Single Track</span>
+            </div>
+            <div>
+              <span class="block font-display font-extrabold text-3xl sm:text-4xl text-brand-amber">1.800+</span>
+              <span class="text-xs uppercase tracking-wider text-gray-300 font-semibold">Metri D+ Percorso EPIC</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Countdown Gara -->
+        <div class="lg:col-span-4">
+          <div class="bg-brand-surface/90 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-7 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-amber via-brand-epic to-brand-amber"></div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-widest text-brand-amber">Conto alla rovescia</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-brand-epic/20 text-brand-epic border border-brand-epic/40">
+                [DA CONFERMARE]
+              </span>
+            </div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl uppercase text-white mb-1">
+              Start Granfondo 2027
+            </h2>
+            <p class="text-xs text-gray-400 mb-6">
+              Bibbona (LI) • Ore 09:30 • Data provvisoria Maggio 2027
+            </p>
+
+            <!-- Grid Timer JS -->
+            <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 text-center mb-6">
+              <div class="bg-brand-carbon border border-white/10 rounded-xl py-3 px-2">
+                <span id="cd-days" class="block font-display font-extrabold text-3xl sm:text-4xl text-brand-amber leading-none">--</span>
+                <span class="block text-[11px] uppercase tracking-wider text-gray-400 mt-1.5 font-semibold">Giorni</span>
+              </div>
+              <div class="bg-brand-carbon border border-white/10 rounded-xl py-3 px-2">
+                <span id="cd-hours" class="block font-display font-extrabold text-3xl sm:text-4xl text-white leading-none">--</span>
+                <span class="block text-[11px] uppercase tracking-wider text-gray-400 mt-1.5 font-semibold">Ore</span>
+              </div>
+              <div class="bg-brand-carbon border border-white/10 rounded-xl py-3 px-2">
+                <span id="cd-minutes" class="block font-display font-extrabold text-3xl sm:text-4xl text-white leading-none">--</span>
+                <span class="block text-[11px] uppercase tracking-wider text-gray-400 mt-1.5 font-semibold">Min</span>
+              </div>
+              <div class="bg-brand-carbon border border-white/10 rounded-xl py-3 px-2">
+                <span id="cd-seconds" class="block font-display font-extrabold text-3xl sm:text-4xl text-brand-epic leading-none">--</span>
+                <span class="block text-[11px] uppercase tracking-wider text-gray-400 mt-1.5 font-semibold">Sec</span>
+              </div>
+            </div>
+
+            <div class="bg-white/5 rounded-xl p-3.5 border border-white/10 flex items-center justify-between text-xs">
+              <div>
+                <span class="text-gray-400 block">Quota promo attiva:</span>
+                <span class="font-bold text-white text-sm">1° Scaglione — € 35,00 <span class="text-gray-400 font-normal">[DA CONFERMARE]</span></span>
+              </div>
+              <a href="#iscrizioni" class="text-brand-amber hover:underline font-bold uppercase">Dettagli →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SEZIONE INTRODUTTIVA: L'IDENTITÀ DELLA GARA
+       ======================================================================== -->
+  <section id="evento" class="py-16 sm:py-20 bg-white border-b border-gray-200">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6">
+          <span class="inline-block font-display font-bold text-sm uppercase tracking-widest text-brand-epic mb-2">
+            L'Evento • MTB Toscana
+          </span>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl uppercase text-brand-carbon leading-none mb-5">
+            Dove la macchia mediterranea incontra l'adrenalina pura.
+          </h2>
+          <p class="text-gray-700 leading-relaxed mb-4">
+            Nata nel cuore della <strong>Costa degli Etruschi</strong>, la Granfondo di Bibbona è uno degli appuntamenti più tecnici e spettacolari della primavera mountain bike italiana. Il tracciato si sviluppa quasi interamente all'interno dell'area protetta della <strong>Macchia della Magona</strong>, una riserva forestale di oltre 1.600 ettari celebre per il suo reticolo di sentieri naturali.
+          </p>
+          <p class="text-gray-700 leading-relaxed mb-6">
+            Fondo compatto, radici, rock garden naturali, cambi di ritmo continui e scorci improvvisi sul Mar Tirreno e sulle isole dell'Arcipelago Toscano rendono ogni chilometro un'esperienza memorabile, sia per gli agonisti del percorso <strong>EPIC</strong> sia per gli appassionati della <strong>Classic</strong> e della <strong>Cicloturistica</strong>.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-brand-light border border-gray-200">
+              <div class="w-10 h-10 rounded-lg bg-brand-amber/20 text-brand-carbon flex items-center justify-center shrink-0 font-display font-extrabold text-xl">01</div>
+              <div>
+                <h3 class="font-display font-bold text-xl uppercase text-brand-carbon">Single Track Iconici</h3>
+                <p class="text-xs text-gray-600 mt-0.5">Passaggi storici puliti e fettucciati dal team locale per garantire scorrevolezza e sicurezza.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-brand-light border border-gray-200">
+              <div class="w-10 h-10 rounded-lg bg-brand-epic/15 text-brand-epic flex items-center justify-center shrink-0 font-display font-extrabold text-xl">02</div>
+              <div>
+                <h3 class="font-display font-bold text-xl uppercase text-brand-carbon">Organizzazione Completa</h3>
+                <p class="text-xs text-gray-600 mt-0.5">Cronometraggio con chip, assistenza meccanica e sanitaria capillare, ristori e pasta party finale.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden shadow-xl border border-gray-200">
+            <img
+              src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1200&q=80"
+              alt="Gruppo di biker in partenza su strada sterrata in Toscana"
+              class="w-full h-[380px] sm:h-[440px] object-cover"
+            />
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-brand-carbon via-brand-carbon/80 to-transparent p-6 text-white">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs uppercase tracking-widest text-brand-amber font-bold">Partenza & Arrivo</span>
+                  <p class="font-display font-bold text-2xl uppercase">Centro Storico di Bibbona (LI)</p>
+                </div>
+                <span class="px-3 py-1 rounded bg-brand-amber text-brand-carbon font-display font-extrabold text-sm uppercase">
+                  FCI / Enti Convenzionati
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. SEZIONE "I PERCORSI" (INTERATTIVA CON TAB)
+       ======================================================================== -->
+  <section id="percorsi" class="py-16 sm:py-24 bg-topo-pattern border-b border-gray-200">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div>
+          <span class="inline-block font-display font-bold text-sm uppercase tracking-widest text-brand-epic mb-2">
+            Tracciati Tecnici & Altimetrie
+          </span>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl uppercase text-brand-carbon leading-none">
+            Scegli la tua sfida
+          </h2>
+        </div>
+
+        <!-- Selettore Tab Percorsi -->
+        <div role="tablist" aria-label="Seleziona percorso" class="inline-flex flex-wrap gap-2 bg-white p-1.5 rounded-xl border border-gray-300 shadow-sm">
+          <button type="button" role="tab" aria-selected="true" id="tab-epic" onclick="selectRoute('epic')" class="route-tab px-5 py-2.5 rounded-lg font-display font-extrabold text-lg uppercase tracking-wide transition-all bg-brand-carbon text-brand-amber shadow">
+            Marathon / EPIC
+          </button>
+          <button type="button" role="tab" aria-selected="false" id="tab-classic" onclick="selectRoute('classic')" class="route-tab px-5 py-2.5 rounded-lg font-display font-extrabold text-lg uppercase tracking-wide transition-all text-brand-carbon hover:bg-gray-100">
+            Granfondo / Classic
+          </button>
+          <button type="button" role="tab" aria-selected="false" id="tab-ebike" onclick="selectRoute('ebike')" class="route-tab px-5 py-2.5 rounded-lg font-display font-extrabold text-lg uppercase tracking-wide transition-all text-brand-carbon hover:bg-gray-100">
+            Cicloturistica / E-Bike
+          </button>
+        </div>
+      </div>
+
+      <!-- Contenitore Dinamico Scheda Percorso -->
+      <div id="route-content" class="bg-white rounded-2xl border border-gray-200 shadow-xl overflow-hidden tab-panel">
+        <!-- Popolato e aggiornato via JavaScript (con contenuto iniziale EPIC già renderizzato per SEO/accessibilità) -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. PROGRAMMA & LOGISTICA
+       ======================================================================== -->
+  <section id="programma" class="py-16 sm:py-24 bg-white border-b border-gray-200">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="inline-block font-display font-bold text-sm uppercase tracking-widest text-brand-epic mb-2">
+          Weekend di Gara • [ORARI DA CONFERMARE]
+        </span>
+        <h2 class="font-display font-extrabold text-4xl sm:text-5xl uppercase text-brand-carbon leading-none mb-3">
+          Programma Ufficiale & Logistica
+        </h2>
+        <p class="text-gray-600">
+          Due giorni interamente dedicati alla mountain bike tra il villaggio gara di Bibbona e i sentieri della Macchia della Magona.
+        </p>
+      </div>
+
+      <!-- Timeline Sabato & Domenica -->
+      <div class="grid lg:grid-cols-2 gap-8 mb-12">
+        <!-- Card Sabato -->
+        <div class="rounded-2xl border border-gray-200 bg-brand-light p-6 sm:p-8">
+          <div class="flex items-center justify-between pb-4 mb-6 border-b border-gray-300">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-brand-graphite">Giorno 1 • Vigilia</span>
+              <h3 class="font-display font-extrabold text-3xl uppercase text-brand-carbon">Sabato — Villaggio & Verifiche</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-brand-amber text-brand-carbon font-display font-extrabold text-sm uppercase">
+              [DA CONFERMARE]
+            </span>
+          </div>
+
+          <ol class="relative border-l-2 border-brand-amber ml-3 space-y-6">
+            <li class="ml-6">
+              <span class="absolute -left-[9px] mt-1.5 w-4 h-4 rounded-full bg-brand-amber border-2 border-white"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-epic">Ore 10:00</span>
+              <h4 class="font-display font-bold text-xl uppercase text-brand-carbon">Apertura Area Expo & Villaggio Gara</h4>
+              <p class="text-sm text-gray-600">Stand tecnici, espositori ciclismo, prodotti tipici della Costa degli Etruschi e punto informazioni.</p>
+            </li>
+            <li class="ml-6">
+              <span class="absolute -left-[9px] mt-1.5 w-4 h-4 rounded-full bg-brand-amber border-2 border-white"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-epic">Ore 14:30 – 19:00</span>
+              <h4 class="font-display font-bold text-xl uppercase text-brand-carbon">Verifica Tessere & Ritiro Pacchi Gara</h4>
+              <p class="text-sm text-gray-600">Presso la Segreteria Gara di Bibbona (consegna numero frontale, chip cronometraggio e pacco gara).</p>
+            </li>
+            <li class="ml-6">
+              <span class="absolute -left-[9px] mt-1.5 w-4 h-4 rounded-full bg-brand-carbon border-2 border-white"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-epic">Ore 16:00</span>
+              <h4 class="font-display font-bold text-xl uppercase text-brand-carbon">Mini-Bike & Attività Giovanili</h4>
+              <p class="text-sm text-gray-600">Gimkana promozionale per bambini e ragazzi nel cuore del paese.</p>
+            </li>
+            <li class="ml-6">
+              <span class="absolute -left-[9px] mt-1.5 w-4 h-4 rounded-full bg-brand-carbon border-2 border-white"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-epic">Ore 18:30</span>
+              <h4 class="font-display font-bold text-xl uppercase text-brand-carbon">Briefing Tecnico Ufficiale</h4>
+              <p class="text-sm text-gray-600">Aggiornamento meteo, condizioni del fondo nella Macchia della Magona e disposizioni di sicurezza.</p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Card Domenica -->
+        <div class="rounded-2xl border-2 border-brand-carbon bg-white p-6 sm:p-8 shadow-lg">
+          <div class="flex items-center justify-between pb-4 mb-6 border-b border-gray-200">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-brand-epic">Giorno 2 • Race Day</span>
+              <h3 class="font-display font-extrabold text-3xl uppercase text-brand-carbon">Domenica — La Gara</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-brand-epic text-white font-display font-extrabold text-sm uppercase">
+              [DA CONFERMARE]
+            </span>
+          </div>
+
+          <ol class="relative border-l-2 border-brand-epic ml-3 space-y-6">
+            <li class="ml-6">
+              <span class="absolute -left-[9px] mt-1.5 w-4 h-4 rounded-full bg-brand-epic border-2 border-white"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-epic">Ore 07:00 – 08:45</span>
+              <h4 class="font-display font-bold text-xl uppercase text-brand-carbon">Ultime Verifiche & Consegna Numeri</h4>
+              <p class="text-sm text-gray-600">Apertura segreteria riservata esclusivamente agli atleti provenienti da fuori regione.</p>
+            </li>
+            <li class="ml-6">
+              <span class="absolute -left-[9px] mt-1.5 w-4 h-4 rounded-full bg-brand-epic border-2 border-white"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-epic">Ore 08:45</span>
+              <h4 class="font-display font-bold text-xl uppercase text-brand-carbon">Apertura Griglie di Partenza</h4>
+              <p class="text-sm text-gray-600">Incolonnamento in base al merito agonistico, abbonati circuiti e ordine di iscrizione.</p>
+            </li>
+            <li class="ml-6">
+              <span class="absolute -left-[9px] mt-1.5 w-4 h-4 rounded-full bg-brand-amber border-2 border-brand-carbon"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-epic">Ore 09:30 / 09:40 / 09:50</span>
+              <h4 class="font-display font-bold text-xl uppercase text-brand-carbon">Partenze Scaglionate</h4>
+              <p class="text-sm text-gray-600">Start <strong>Marathon EPIC</strong> (09:30), <strong>Granfondo Classic</strong> (09:40), <strong>Cicloturistica / E-Bike</strong> (09:50).</p>
+            </li>
+            <li class="ml-6">
+              <span class="absolute -left-[9px] mt-1.5 w-4 h-4 rounded-full bg-brand-carbon border-2 border-white"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-epic">Dalle Ore 12:30</span>
+              <h4 class="font-display font-bold text-xl uppercase text-brand-carbon">Pasta Party & Premiazioni Ufficiali</h4>
+              <p class="text-sm text-gray-600">Ristoro finale per atleti e accompagnatori, premiazioni assolute, di categoria e società più numerose.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Riquadro Servizi Logistici -->
+      <div class="bg-brand-carbon text-white rounded-2xl p-6 sm:p-8 border border-white/10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 mb-6 border-b border-white/10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-amber">Infrastruttura Gara</span>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl uppercase">Servizi Logistici al Villaggio di Bibbona</h3>
+          </div>
+          <span class="text-xs text-gray-400">Tutti i servizi sono inclusi nella quota di partecipazione</span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="flex items-start gap-3.5 bg-white/5 p-4 rounded-xl border border-white/10">
+            <div class="p-2.5 rounded-lg bg-brand-amber/20 text-brand-amber shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg uppercase text-white">Parcheggi & Area Camper</h4>
+              <p class="text-xs text-gray-300 mt-1">Aree di sosta dedicate a 400m dalla zona partenza/arrivo con segnaletica dedicata.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 bg-white/5 p-4 rounded-xl border border-white/10">
+            <div class="p-2.5 rounded-lg bg-brand-amber/20 text-brand-amber shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg uppercase text-white">Bike Wash Attrezzato</h4>
+              <p class="text-xs text-gray-300 mt-1">Postazioni multiple con idropulitrici a pressione controllata per il lavaggio bici post-gara.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 bg-white/5 p-4 rounded-xl border border-white/10">
+            <div class="p-2.5 rounded-lg bg-brand-amber/20 text-brand-amber shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg uppercase text-white">Assistenza Meccanica</h4>
+              <p class="text-xs text-gray-300 mt-1">Supporto tecnico gratuito in griglia e punti assistenza lungo i passaggi chiave nella Macchia.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 bg-white/5 p-4 rounded-xl border border-white/10">
+            <div class="p-2.5 rounded-lg bg-brand-epic/20 text-brand-epic shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg uppercase text-white">Presidio Sanitario & Soccorso</h4>
+              <p class="text-xs text-gray-300 mt-1">Ambulanze medicalizzate, moto-soccorso nei single track e personale abilitato lungo tutto il percorso.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 bg-white/5 p-4 rounded-xl border border-white/10">
+            <div class="p-2.5 rounded-lg bg-brand-amber/20 text-brand-amber shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg uppercase text-white">Docce & Spogliatoi</h4>
+              <p class="text-xs text-gray-300 mt-1">Impianti sportivi comunali aperti con docce calde e deposito borse custodito.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 bg-white/5 p-4 rounded-xl border border-white/10">
+            <div class="p-2.5 rounded-lg bg-brand-amber/20 text-brand-amber shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg uppercase text-white">Area Expo & Segreteria</h4>
+              <p class="text-xs text-gray-300 mt-1">Villaggio centrale nel borgo di Bibbona con accoglienza atleti, sponsor e punti ristoro.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. QUOTE, PACCO GARA & ISCRIZIONI
+       ======================================================================== -->
+  <section id="iscrizioni" class="py-16 sm:py-24 bg-dark-grid text-white">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="inline-block font-display font-bold text-sm uppercase tracking-widest text-brand-amber mb-2">
+            Aperture & Scaglioni • [TARIFFE DA CONFERMARE]
+          </span>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl uppercase leading-none">
+            Quote di Iscrizione & Pacco Gara
+          </h2>
+        </div>
+        <p class="text-sm text-gray-300 max-w-md">
+          Assicurati il pettorale al miglior prezzo e l'accesso alle griglie avanzate prenotando nel primo scaglione.
+        </p>
+      </div>
+
+      <!-- Cards Scaglioni -->
+      <div class="grid md:grid-cols-3 gap-6 mb-12">
+        <!-- Scaglione 1 (ATTIVO) -->
+        <div class="relative rounded-2xl bg-brand-surface border-2 border-brand-amber p-7 shadow-2xl flex flex-col justify-between">
+          <div class="absolute -top-3.5 left-6 px-3 py-1 rounded bg-brand-amber text-brand-carbon font-display font-extrabold text-xs uppercase tracking-widest">
+            Scaglione Attivo
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Promo Early Bird</span>
+            <h3 class="font-display font-extrabold text-3xl uppercase mt-1">1° Scaglione</h3>
+            <p class="text-xs text-brand-amber font-semibold mt-1">Fino al 31 Marzo 2027 [DA CONFERMARE]</p>
+
+            <div class="my-6 pb-6 border-b border-white/10">
+              <div class="flex items-baseline gap-1">
+                <span class="font-display font-extrabold text-5xl text-white">€ 35</span>
+                <span class="text-sm text-gray-400">,00 • Marathon & Classic</span>
+              </div>
+              <p class="text-xs text-gray-300 mt-2">
+                Cicloturistica / E-Bike: <strong class="text-brand-amber">€ 25,00</strong> <span class="text-gray-400">[DA CONFERMARE]</span>
+              </p>
+            </div>
+
+            <ul class="space-y-2.5 text-sm text-gray-200 mb-8">
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-brand-amber shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                Pacco gara ufficiale Costa degli Etruschi EPIC
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-brand-amber shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                Tabella porta-numero e chip cronometraggio
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-brand-amber shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                Ristori idrici e solidi lungo il tracciato
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-brand-amber shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                Buono Pasta Party + docce e lavaggio bici
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openRegistrationModal('1° Scaglione — € 35,00')" class="w-full py-3.5 px-6 rounded-lg bg-brand-epic hover:bg-brand-epicDark text-white font-display font-extrabold text-xl uppercase tracking-wider transition-all shadow-lg shadow-brand-epic/30">
+            Iscriviti al 1° Scaglione →
+          </button>
+        </div>
+
+        <!-- Scaglione 2 -->
+        <div class="rounded-2xl bg-white/5 border border-white/15 p-7 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Quota Standard</span>
+            <h3 class="font-display font-extrabold text-3xl uppercase mt-1 text-gray-100">2° Scaglione</h3>
+            <p class="text-xs text-gray-400 mt-1">Dal 1° Aprile al 30 Aprile 2027 [DA CONFERMARE]</p>
+
+            <div class="my-6 pb-6 border-b border-white/10">
+              <div class="flex items-baseline gap-1">
+                <span class="font-display font-extrabold text-5xl text-gray-100">€ 42</span>
+                <span class="text-sm text-gray-400">,00 • Marathon & Classic</span>
+              </div>
+              <p class="text-xs text-gray-400 mt-2">
+                Cicloturistica / E-Bike: <strong class="text-white">€ 30,00</strong> [DA CONFERMARE]
+              </p>
+            </div>
+
+            <ul class="space-y-2.5 text-sm text-gray-300 mb-8">
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                Tutti i servizi gara e pacco gara garantiti
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                Assegnazione griglia in ordine cronologico
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                Assistenza sanitaria e meccanica inclusa
+              </li>
+            </ul>
+          </div>
+
+          <span class="block text-center py-3 px-4 rounded-lg border border-white/15 text-gray-400 font-display font-bold text-lg uppercase tracking-wider">
+            Disponibile dal 01/04
+          </span>
+        </div>
+
+        <!-- Scaglione 3 -->
+        <div class="rounded-2xl bg-white/5 border border-white/15 p-7 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Ultima Settimana</span>
+            <h3 class="font-display font-extrabold text-3xl uppercase mt-1 text-gray-100">3° Scaglione</h3>
+            <p class="text-xs text-gray-400 mt-1">Ultimi giorni online e sul posto [DA CONFERMARE]</p>
+
+            <div class="my-6 pb-6 border-b border-white/10">
+              <div class="flex items-baseline gap-1">
+                <span class="font-display font-extrabold text-5xl text-gray-100">€ 50</span>
+                <span class="text-sm text-gray-400">,00 • Marathon & Classic</span>
+              </div>
+              <p class="text-xs text-gray-400 mt-2">
+                Cicloturistica / E-Bike: <strong class="text-white">€ 35,00</strong> [DA CONFERMARE]
+              </p>
+            </div>
+
+            <ul class="space-y-2.5 text-sm text-gray-300 mb-8">
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                Iscrizione soggetta a disponibilità pettorali
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                Pacco gara garantito fino ad esaurimento scorte
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                Possibilità tessera giornaliera FCI (+ € 15,00)
+              </li>
+            </ul>
+          </div>
+
+          <span class="block text-center py-3 px-4 rounded-lg border border-white/15 text-gray-400 font-display font-bold text-lg uppercase tracking-wider">
+            Chiusura Gara
+          </span>
+        </div>
+      </div>
+
+      <!-- Box Info Squadre & Tessera Giornaliera -->
+      <div class="rounded-2xl bg-brand-amber text-brand-carbon p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest bg-brand-carbon text-brand-amber px-2.5 py-0.5 rounded mb-2">
+            Promozione Team & Società
+          </span>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl uppercase">
+            Ogni 10 iscritti della stessa società, l'11° è gratuito! [DA CONFERMARE]
+          </h3>
+          <p class="text-sm font-medium mt-1 text-brand-carbon/85">
+            Invia l'elenco cumulativo tramite il portale iscrizioni o contatta la segreteria dedicata ai team sportivi.
+          </p>
+        </div>
+        <button type="button" onclick="openRegistrationModal('Iscrizione Cumulativa Team')" class="shrink-0 bg-brand-carbon hover:bg-black text-white font-display font-extrabold text-lg uppercase tracking-wider px-6 py-3.5 rounded-lg transition">
+          Richiedi Modulo Team
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. TERRITORIO & OSPITALITÀ (BIBBONA E COSTA DEGLI ETRUSCHI)
+       ======================================================================== -->
+  <section id="territorio" class="py-16 sm:py-24 bg-brand-light border-b border-gray-200">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="inline-block font-display font-bold text-sm uppercase tracking-widest text-brand-epic mb-2">
+          Sport, Mare & Enogastronomia
+        </span>
+        <h2 class="font-display font-extrabold text-4xl sm:text-5xl uppercase text-brand-carbon leading-none mb-3">
+          Vivi Bibbona e la Costa degli Etruschi
+        </h2>
+        <p class="text-gray-600">
+          Trasforma la gara in un weekend per tutta la famiglia tra il borgo medievale, le pinete costiere di Marina di Bibbona e le cantine storiche di Bolgheri.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7">
+        <!-- Card 1: Borgo Storico -->
+        <article class="bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+          <img
+            src="https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?auto=format&fit=crop&w=900&q=80"
+            alt="Vicoli storici e architettura in pietra di un borgo toscano"
+            class="w-full h-52 object-cover"
+          />
+          <div class="p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-amber">Cuore dell'Evento</span>
+            <h3 class="font-display font-extrabold text-2xl uppercase text-brand-carbon mt-1 mb-2">
+              Il Borgo Medievale di Bibbona
+            </h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Vicoli in pietra, la Pieve di Sant'Ilario e panorami che abbracciano le colline metallifere fino al mare. Qui batte il cuore pulsante del villaggio partenza e arrivo.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 2: Marina di Bibbona -->
+        <article class="bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+          <img
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+            alt="Spiaggia sabbiosa e pineta costiera sulla Costa degli Etruschi"
+            class="w-full h-52 object-cover"
+          />
+          <div class="p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-epic">A 6 km dalla Partenza</span>
+            <h3 class="font-display font-extrabold text-2xl uppercase text-brand-carbon mt-1 mb-2">
+              Marina di Bibbona & Pinete
+            </h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Ampie spiagge premiate con Bandiera Blu e chilometri di piste ciclabili pianeggianti immerse nella pineta litoranea, perfette per accompagnatori e defaticamento post-gara.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3: Ospitalità Bike-Friendly -->
+        <article class="bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div>
+            <img
+              src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=900&q=80"
+              alt="Vigneti e cipressi sulla strada del vino della Costa degli Etruschi"
+              class="w-full h-52 object-cover"
+            />
+            <div class="p-6">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-tricolorGreen">Ospitalità Convenzionata</span>
+              <h3 class="font-display font-extrabold text-2xl uppercase text-brand-carbon mt-1 mb-2">
+                Strutture Bike-Friendly & Strada del Vino
+              </h3>
+              <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                Hotel, agriturismi e resort convenzionati con <strong>bike room custodita</strong>, colazione rinforzata anticipata la domenica mattina e late check-out per gli atleti.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <a href="#contatti" class="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-brand-epic hover:text-brand-carbon transition-colors">
+              Richiedi lista strutture convenzionate →
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. SPONSOR GRID & FOOTER ISTITUZIONALE
+       ======================================================================== -->
+  <section id="sponsor" class="py-14 bg-white border-b border-gray-200">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-graphite">Con il supporto di</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl uppercase text-brand-carbon mt-1">
+          Patrocini & Partner Ufficiali
+        </h2>
+      </div>
+
+      <!-- Patrocini Istituzionali -->
+      <div class="mb-8">
+        <p class="text-center text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">Patrocini Istituzionali</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="h-20 rounded-xl border border-gray-200 bg-brand-light flex flex-col items-center justify-center px-4 text-center">
+            <span class="font-display font-bold text-lg uppercase text-brand-carbon">Comune di Bibbona</span>
+            <span class="text-[11px] text-gray-500">Patrocinio Ufficiale</span>
+          </div>
+          <div class="h-20 rounded-xl border border-gray-200 bg-brand-light flex flex-col items-center justify-center px-4 text-center">
+            <span class="font-display font-bold text-lg uppercase text-brand-carbon">Regione Toscana</span>
+            <span class="text-[11px] text-gray-500">[DA CONFERMARE]</span>
+          </div>
+          <div class="h-20 rounded-xl border border-gray-200 bg-brand-light flex flex-col items-center justify-center px-4 text-center">
+            <span class="font-display font-bold text-lg uppercase text-brand-carbon">Federazione Ciclistica</span>
+            <span class="text-[11px] text-gray-500">Comitato Regionale Toscano</span>
+          </div>
+          <div class="h-20 rounded-xl border border-gray-200 bg-brand-light flex flex-col items-center justify-center px-4 text-center">
+            <span class="font-display font-bold text-lg uppercase text-brand-carbon">Ambito Costa Etruschi</span>
+            <span class="text-[11px] text-gray-500">Promozione Turistica</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main & Technical Sponsors -->
+      <div>
+        <p class="text-center text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">Main Sponsor & Partner Tecnici [SPAZI RISERVATI]</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="h-24 rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-400 font-display font-bold text-xl uppercase tracking-wider">
+            Main Sponsor 01
+          </div>
+          <div class="h-24 rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-400 font-display font-bold text-xl uppercase tracking-wider">
+            Technical Partner 02
+          </div>
+          <div class="h-24 rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-400 font-display font-bold text-xl uppercase tracking-wider">
+            Nutrition Partner 03
+          </div>
+          <div class="h-24 rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-400 font-display font-bold text-xl uppercase tracking-wider">
+            Timing & Chip 04
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER ISTITUZIONALE -->
+  <footer id="contatti" class="bg-brand-carbon text-gray-300 pt-14 pb-8">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Colonna Logo Ufficiale -->
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-4 mb-5">
+            <div class="h-20 w-20 rounded-xl bg-white p-1.5 shrink-0 shadow-md">
+              <img
+                src="GEM_PHOTO_76940A14-13D8-4642-A5A9-E3F8EAB1F3AC_L0_001_recent_photo_2008D734-50F8-4C4F-B382-57EF59196709.jpg"
+                alt="Logo ufficiale Granfondo Costa degli Etruschi EPIC"
+                class="h-full w-full object-contain"
+              />
+            </div>
+            <div>
+              <span class="block font-display font-extrabold text-2xl uppercase text-white leading-tight">
+                Granfondo Costa degli Etruschi <span class="text-brand-epic">EPIC</span>
+              </span>
+              <span class="text-xs text-brand-amber font-semibold uppercase tracking-wider">
+                Bibbona (LI) • Toscana • Italia
+              </span>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed max-w-md mb-5">
+            Manifestazione agonistica e cicloturistica di Mountain Bike organizzata sul territorio di Bibbona e nella Riserva Naturale Biogenetica della Macchia della Magona.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-brand-amber hover:text-brand-carbon flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-brand-amber hover:text-brand-carbon flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Colonna Link Rapidi -->
+        <div class="md:col-span-3">
+          <h4 class="font-display font-bold text-lg uppercase text-white tracking-wider mb-4">Navigazione</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#evento" class="hover:text-brand-amber transition">L'Evento & Macchia della Magona</a></li>
+            <li><a href="#percorsi" class="hover:text-brand-amber transition">Percorsi & Tracce GPX</a></li>
+            <li><a href="#programma" class="hover:text-brand-amber transition">Programma & Logistica</a></li>
+            <li><a href="#iscrizioni" class="hover:text-brand-amber transition">Quote & Iscrizioni Online</a></li>
+            <li><a href="#territorio" class="hover:text-brand-amber transition">Ospitalità & Strutture</a></li>
+          </ul>
+        </div>
+
+        <!-- Colonna Contatti & Documenti -->
+        <div id="regolamento" class="md:col-span-4">
+          <h4 class="font-display font-bold text-lg uppercase text-white tracking-wider mb-4">Segreteria & Documenti</h4>
+          <ul class="space-y-2.5 text-sm text-gray-400 mb-5">
+            <li><strong class="text-white">Comitato Organizzatore:</strong> ASD MTB Bibbona / Costa degli Etruschi [DA CONFERMARE]</li>
+            <li><strong class="text-white">Email Segreteria:</strong> info@granfondocostadeglietruschi.it</li>
+            <li><strong class="text-white">Ufficio Iscrizioni:</strong> iscrizioni@granfondocostadeglietruschi.it</li>
+            <li><strong class="text-white">Località:</strong> Piazza del Mercato / Centro Storico, 57020 Bibbona (LI)</li>
+          </ul>
+          <div class="flex flex-wrap gap-3 text-xs font-semibold">
+            <a href="#regolamento" class="px-3 py-1.5 rounded bg-white/10 hover:bg-white/20 text-white transition">Regolamento Ufficiale (PDF)</a>
+            <a href="#regolamento" class="px-3 py-1.5 rounded bg-white/10 hover:bg-white/20 text-white transition">Modulo Etico / Privacy</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra Legale Finale -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <p>© 2026–2027 Granfondo Costa degli Etruschi EPIC — Tutti i diritti riservati.</p>
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="#" class="hover:text-gray-300 transition">Privacy Policy</a>
+          <a href="#" class="hover:text-gray-300 transition">Cookie Policy</a>
+          <a href="#" class="hover:text-gray-300 transition">Note Legali</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODALE INTERATTIVA PER ISCRIZIONI / DOWNLOAD GPX
+       ======================================================================== -->
+  <div id="action-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-gray-200 relative">
+      <button type="button" onclick="closeModal()" aria-label="Chiudi finestra" class="absolute top-4 right-4 p-2 rounded-lg text-gray-500 hover:bg-gray-100">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <span id="modal-badge" class="inline-block text-xs font-bold uppercase tracking-widest px-2.5 py-0.5 rounded bg-brand-amber/20 text-brand-carbon mb-2">
+        Portale Gara
+      </span>
+      <h3 id="modal-title" class="font-display font-extrabold text-3xl uppercase text-brand-carbon mb-2">
+        Iscrizione Online
+      </h3>
+      <p id="modal-desc" class="text-sm text-gray-600 leading-relaxed mb-6">
+        Stai per accedere alla procedura di registrazione. Prepara tessera agonistica FCI/Ente o certificato medico agonistico per il ciclismo.
+      </p>
+      <div class="flex justify-end gap-3">
+        <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-lg border border-gray-300 text-sm font-bold text-gray-700 hover:bg-gray-50">
+          Chiudi
+        </button>
+        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-lg bg-brand-epic hover:bg-brand-epicDark text-white font-display font-bold text-lg uppercase tracking-wider">
+          Conferma
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT VANILLA (COUNTDOWN, TAB PERCORSI, LINGUA, MENU MOBILE)
+       ======================================================================== -->
+  <script>
+    // 1. DATI DEI PERCORSI (CON INDICAZIONE [DA CONFERMARE] SUI VALORI ANNUALI)
+    const routesData = {
+      epic: {
+        badge: 'Percorso Regine • Agonistico',
+        badgeColor: 'bg-brand-epic text-white',
+        title: 'Marathon / EPIC',
+        subtitle: 'Il tracciato integrale per chi cerca il massimo impegno fisico e tecnico nella Macchia della Magona.',
+        distance: '64 km',
+        elevation: '1.850 m D+',
+        maxAlt: '445 m s.l.m.',
+        difficulty: 'Alta (4/5 — Tecnico)',
+        statusNote: '[Dati chilometrici e altimetrici DA CONFERMARE]',
+        description: 'Partenza veloce dal centro storico di Bibbona con immediato imbocco delle strade bianche verso la Riserva Naturale della Macchia della Magona. Il tracciato concatena le salite più selettive del comprensorio (Poggio al Pruno, Botro ai Marmi) alternate a single track guidati nel sottobosco mediterraneo, passaggi su roccia naturale e rientro spettacolare verso il borgo.',
+        highlights: [
+          '4 rifornimenti idrici e energetici lungo il percorso',
+          'Single track tecnici "Il Cavallino" e "La Sughera"',
+          'Cancello orario intermedio al km 42 [DA CONFERMARE]',
+          'Valido per classifiche assolute e di categoria FCI / Enti'
+        ],
+        // Profilo altimetrico SVG realistico
+        svgPath: 'M 0 130 L 35 122 L 75 95 L 110 105 L 155 58 L 195 75 L 245 30 L 290 62 L 335 22 L 385 68 L 430 42 L 480 88 L 535 52 L 580 112 L 600 125',
+        areaPath: 'M 0 130 L 35 122 L 75 95 L 110 105 L 155 58 L 195 75 L 245 30 L 290 62 L 335 22 L 385 68 L 430 42 L 480 88 L 535 52 L 580 112 L 600 125 L 600 150 L 0 150 Z',
+        strokeColor: '#E61E14'
+      },
+      classic: {
+        badge: 'Granfondo • Agonistico',
+        badgeColor: 'bg-brand-amber text-brand-carbon',
+        title: 'Granfondo / Classic',
+        subtitle: 'Ritmo serrato, divertimento puro e tutti i passaggi più iconici della Macchia in formato medio.',
+        distance: '44 km',
+        elevation: '1.180 m D+',
+        maxAlt: '390 m s.l.m.',
+        difficulty: 'Media-Alta (3/5)',
+        statusNote: '[Dati chilometrici e altimetrici DA CONFERMARE]',
+        description: 'Condivide la prima parte veloce e i principali sentieri nel cuore della Macchia della Magona con il tracciato EPIC, evitando l’anello finale più duro. Ideale per chi ama le gare esplosive, i rilanci continui nel bosco e i single track scorrevoli con vista sulle colline di Casale Marittimo e Bolgheri.',
+        highlights: [
+          '2 rifornimenti completi sul tracciato',
+          'Bivio dedicato Marathon / Classic presidiato al km 28',
+          'Classifica assoluta e di categoria dedicata',
+          'Fondo compatto ideale anche in caso di piogge primaverili'
+        ],
+        svgPath: 'M 0 130 L 45 120 L 95 88 L 145 98 L 210 45 L 265 72 L 330 35 L 400 78 L 470 55 L 545 108 L 600 125',
+        areaPath: 'M 0 130 L 45 120 L 95 88 L 145 98 L 210 45 L 265 72 L 330 35 L 400 78 L 470 55 L 545 108 L 600 125 L 600 150 L 0 150 Z',
+        strokeColor: '#F39819'
+      },
+      ebike: {
+        badge: 'Non Agonistico • Escursione & E-MTB',
+        badgeColor: 'bg-brand-tricolorGreen text-white',
+        title: 'Cicloturistica / E-Bike',
+        subtitle: 'Scopri i panorami della Costa degli Etruschi senza l’assillo del cronometro.',
+        distance: '30 km',
+        elevation: '720 m D+',
+        maxAlt: '310 m s.l.m.',
+        difficulty: 'Accessibile (2/5)',
+        statusNote: '[Dati chilometrici e altimetrici DA CONFERMARE]',
+        description: 'Percorso studiato per E-MTB e cicloturisti allenati che desiderano godersi i profumi della macchia mediterranea, le strade forestali panoramiche e i passaggi più accessibili intorno a Bibbona. Partenza dedicata e possibilità di partecipare con certificato medico non agonistico.',
+        highlights: [
+          'Aperto a MTB muscolari ed E-Bike a norma di legge',
+          '2 ristori con prodotti tipici locali',
+          'Nessun cancello orario restrittivo',
+          'Include pacco gara completo e buono Pasta Party'
+        ],
+        svgPath: 'M 0 130 L 65 118 L 140 82 L 220 92 L 310 55 L 395 75 L 485 65 L 555 110 L 600 125',
+        areaPath: 'M 0 130 L 65 118 L 140 82 L 220 92 L 310 55 L 395 75 L 485 65 L 555 110 L 600 125 L 600 150 L 0 150 Z',
+        strokeColor: '#009246'
+      }
+    };
+
+    function selectRoute(routeKey) {
+      const data = routesData[routeKey];
+      if (!data) return;
+
+      // Aggiorna stato pulsanti tab
+      document.querySelectorAll('.route-tab').forEach(btn => {
+        btn.setAttribute('aria-selected', 'false');
+        btn.classList.remove('bg-brand-carbon', 'text-brand-amber', 'shadow');
+        btn.classList.add('text-brand-carbon', 'hover:bg-gray-100');
+      });
+
+      const activeBtn = document.getElementById(`tab-${routeKey}`);
+      activeBtn.setAttribute('aria-selected', 'true');
+      activeBtn.classList.remove('hover:bg-gray-100');
+      activeBtn.classList.add('bg-brand-carbon', 'text-brand-amber', 'shadow');
+
+      // Renderizza scheda percorso
+      const container = document.getElementById('route-content');
+      container.classList.remove('tab-panel');
+      void container.offsetWidth; // trigger reflow per riavviare animazione
+      container.classList.add('tab-panel');
+
+      container.innerHTML = `
+        <div class="grid lg:grid-cols-12">
+          <!-- Dettagli Tecnici (7 col) -->
+          <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-md font-display font-bold text-xs uppercase tracking-widest ${data.badgeColor}">
+                  ${data.badge}
+                </span>
+                <span class="text-xs font-semibold text-gray-500">${data.statusNote}</span>
+              </div>
+
+              <h3 class="font-display font-extrabold text-4xl sm:text-5xl uppercase text-brand-carbon mb-2">
+                ${data.title}
+              </h3>
+              <p class="text-base font-medium text-gray-700 mb-6">
+                ${data.subtitle}
+              </p>
+
+              <!-- 4 Box Metriche -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                <div class="bg-brand-light border border-gray-200 rounded-xl p-3.5">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-gray-500">Distanza</span>
+                  <span class="font-display font-extrabold text-2xl sm:text-3xl text-brand-carbon">${data.distance}</span>
+                </div>
+                <div class="bg-brand-light border border-gray-200 rounded-xl p-3.5">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-gray-500">Dislivello</span>
+                  <span class="font-display font-extrabold text-2xl sm:text-3xl text-brand-epic">${data.elevation}</span>
+                </div>
+                <div class="bg-brand-light border border-gray-200 rounded-xl p-3.5">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-gray-500">Quota Max</span>
+                  <span class="font-display font-extrabold text-2xl sm:text-3xl text-brand-carbon">${data.maxAlt}</span>
+                </div>
+                <div class="bg-brand-light border border-gray-200 rounded-xl p-3.5">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-gray-500">Difficoltà</span>
+                  <span class="font-display font-extrabold text-xl sm:text-2xl text-brand-carbon leading-tight">${data.difficulty}</span>
+                </div>
+              </div>
+
+              <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                ${data.description}
+              </p>
+
+              <ul class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-gray-700 mb-8">
+                ${data.highlights.map(item => `
+                  <li class="flex items-start gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-amber mt-1.5 shrink-0"></span>
+                    <span>${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <!-- Pulsanti Download GPX & Roadbook -->
+            <div class="flex flex-wrap items-center gap-3 pt-5 border-t border-gray-200">
+              <button type="button" onclick="openDownloadModal('${data.title}', 'Traccia GPX Ufficiale')" class="inline-flex items-center gap-2 bg-brand-carbon hover:bg-black text-white font-display font-bold text-lg uppercase tracking-wider px-5 py-3 rounded-lg transition">
+                <svg class="w-5 h-5 text-brand-amber" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                Scarica Traccia GPX
+              </button>
+              <button type="button" onclick="openDownloadModal('${data.title}', 'Roadbook & Tabella Ristori PDF')" class="inline-flex items-center gap-2 bg-brand-light hover:bg-gray-200 text-brand-carbon border border-gray-300 font-display font-bold text-lg uppercase tracking-wider px-5 py-3 rounded-lg transition">
+                <svg class="w-5 h-5 text-brand-epic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+                Scarica Roadbook (PDF)
+              </button>
+            </div>
+          </div>
+
+          <!-- Spazio Profilo Altimetrico & Mappa (5 col) -->
+          <div class="lg:col-span-5 bg-brand-carbon text-white p-6 sm:p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-gray-200">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-amber">Profilo Altimetrico Indicativo</span>
+                <span class="text-[11px] text-gray-400">Bibbona → Magona → Bibbona</span>
+              </div>
+
+              <!-- Grafico SVG Altimetria -->
+              <div class="bg-brand-surface rounded-xl p-4 border border-white/10 mb-5">
+                <svg viewBox="0 0 600 165" class="w-full h-44 overflow-visible" role="img" aria-label="Profilo altimetrico ${data.title}">
+                  <defs>
+                    <linearGradient id="altGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="${data.strokeColor}" stop-opacity="0.45"/>
+                      <stop offset="100%" stop-color="${data.strokeColor}" stop-opacity="0.02"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Griglia orizzontale -->
+                  <line x1="0" y1="30" x2="600" y2="30" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+                  <line x1="0" y1="75" x2="600" y2="75" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+                  <line x1="0" y1="120" x2="600" y2="120" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+                  <!-- Area e linea -->
+                  <path d="${data.areaPath}" fill="url(#altGrad)"/>
+                  <path d="${data.svgPath}" fill="none" stroke="${data.strokeColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Etichette Start / GPM / Finish -->
+                  <text x="4" y="158" fill="#9CA3AF" font-size="11" font-family="Plus Jakarta Sans">0 km (Bibbona)</text>
+                  <text x="275" y="158" fill="#F39819" font-size="11" font-weight="bold" font-family="Plus Jakarta Sans">Macchia della Magona</text>
+                  <text x="530" y="158" fill="#9CA3AF" font-size="11" font-family="Plus Jakarta Sans">${data.distance}</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Anteprima Mappa Area -->
+            <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-white">Settore Geografico</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-brand-amber/20 text-brand-amber font-semibold">GPS Verificato</span>
+              </div>
+              <p class="text-xs text-gray-300 leading-relaxed">
+                Le tracce GPX definitive vengono rilasciate 10 giorni prima della gara previa verifica forestale dei sentieri nella Macchia della Magona.
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Inizializza subito il tab EPIC al caricamento
+    document.addEventListener('DOMContentLoaded', () => {
+      selectRoute('epic');
+      startCountdown();
+    });
+
+    // 2. COUNTDOWN TIMER IN JAVASCRIPT (DATA PROVVISSORIA: 16 MAGGIO 2027 ORE 09:30)
+    function startCountdown() {
+      const targetDate = new Date('2027-05-16T09:30:00+02:00').getTime();
+
+      function updateTimer() {
+        const now = new Date().getTime();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          document.getElementById('cd-days').textContent = '00';
+          document.getElementById('cd-hours').textContent = '00';
+          document.getElementById('cd-minutes').textContent = '00';
+          document.getElementById('cd-seconds').textContent = '00';
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }
+
+    // 3. MENU MOBILE RESPONSIVE
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    mobileBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // 4. MODALE INTERATTIVA (ISCRIZIONI & DOWNLOAD GPX/ROADBOOK)
+    const modal = document.getElementById('action-modal');
+    const modalBadge = document.getElementById('modal-badge');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+
+    function openRegistrationModal(tierName) {
+      modalBadge.textContent = 'Portale Iscrizioni Ufficiale';
+      modalTitle.textContent = tierName;
+      modalDesc.textContent = 'Verrai reindirizzato alla piattaforma di cronometraggio e iscrizione ufficiale. Tieni a portata di mano i dati della tessera ciclistica o il certificato medico agonistico.';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openDownloadModal(routeTitle, fileType) {
+      modalBadge.textContent = routeTitle;
+      modalTitle.textContent = fileType;
+      modalDesc.textContent = `Il pacchetto "${fileType}" per il tracciato ${routeTitle} (Bibbona — Macchia della Magona) è pronto per il download. Verifica sempre gli aggiornamenti pre-gara nella settimana dell'evento.`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // 5. SELETTORE LINGUA RAPIDO (IT / EN)
+    const translations = {
+      it: {
+        nav_event: "L'Evento",
+        nav_routes: "Percorsi",
+        nav_program: "Programma",
+        nav_reg: "Iscrizioni",
+        nav_territory: "Territorio",
+        nav_info: "Info & Partner",
+        cta_register: "Iscriviti Ora",
+        cta_routes: "Scopri i Percorsi",
+        hero_title: 'Domina i sentieri della <span class="text-brand-amber">Macchia della Magona</span> fino al mare.',
+        hero_sub: 'Dalla storica piazza di Bibbona al cuore selvaggio dei boschi tirrenici: una sfida autentica tra single track tecnici, salite selettive e panorami sulla Costa degli Etruschi.'
+      },
+      en: {
+        nav_event: "The Event",
+        nav_routes: "Courses",
+        nav_program: "Schedule",
+        nav_reg: "Registration",
+        nav_territory: "Territory",
+        nav_info: "Info & Partners",
+        cta_register: "Register Now",
+        cta_routes: "Explore Courses",
+        hero_title: 'Conquer the trails of <span class="text-brand-amber">Macchia della Magona</span> down to the sea.',
+        hero_sub: 'From the historic square of Bibbona into the wild heart of the Tyrrhenian woods: an authentic MTB challenge across technical single tracks, demanding climbs, and views over the Etruscan Coast.'
+      }
+    };
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      const btnIt = document.getElementById('lang-it');
+      const btnEn = document.getElementById('lang-en');
+
+      if (lang === 'it') {
+        btnIt.className = 'px-1.5 py-0.5 rounded bg-brand-amber text-brand-carbon transition';
+        btnEn.className = 'px-1.5 py-0.5 rounded text-gray-300 hover:text-white transition';
+      } else {
+        btnEn.className = 'px-1.5 py-0.5 rounded bg-brand-amber text-brand-carbon transition';
+        btnIt.className = 'px-1.5 py-0.5 rounded text-gray-300 hover:text-white transition';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+    }
+  
+  </script>
+</body>
+</html>
